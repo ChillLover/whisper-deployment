@@ -5,4 +5,7 @@ python-multipart
 moviepy
 torch
 transformers
+accelerate
 pandas
+hf-xet
+huggingface-hub

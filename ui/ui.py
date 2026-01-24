@@ -15,10 +15,10 @@ def audio_func(audio):
         preds = json.loads(preds.text)["Answer"]
 
         result = pd.DataFrame.from_dict(preds["chunks"])
-        result["timestamp"] = result["timestamp"].apply(lambda x: f"{x[0]} - {x[1]}")
-        result["Текст для копирования"] = ""
-        result.loc[0, "Текст для копирования"] = f'=ОБЪЕДИНИТЬ(" ";ИСТИНА;B2:B{result.shape[0] + 1})'
-        result.rename({"timestamp": "Временной отрезок в секундах: (Начало - Конец)", "text": "Текст на временном отрезке"}, axis=1, inplace=True)
+        result["timestamp"] = result["timestamp"].apply(lambda x: f"{int(divmod(x[0], 60)[0])}:{round(divmod(x[0], 60)[1], 1)} - {int(divmod(x[1], 60)[0])}:{round(divmod(x[1], 60)[1], 1)}")
+        result.loc[result.shape[0], "timestamp"] = "Текст для копирования:"
+        result.loc[result.shape[0] + 1, "timestamp"] = f'=ОБЪЕДИНИТЬ(" ";ИСТИНА;B2:B{result.shape[0] + 1})'
+        result.rename({"timestamp": "Временной отрезок в минутах: (Начало - Конец)", "text": "Текст на временном отрезке"}, axis=1, inplace=True)
 
         temp_file = tempfile.NamedTemporaryFile(suffix=".csv", delete=False)
         result.to_csv(temp_file.name, index=False, encoding="utf-8-sig", sep=";")
@@ -35,10 +35,10 @@ def video_func(video):
         preds = json.loads(preds.text)["Answer"]
 
         result = pd.DataFrame.from_dict(preds["chunks"])
-        result["timestamp"] = result["timestamp"].apply(lambda x: f"{x[0]} - {x[1]}")
-        result["Текст для копирования"] = ""
-        result.loc[0, "Текст для копирования"] = f'=ОБЪЕДИНИТЬ(" ";ИСТИНА;B2:B{result.shape[0] + 1})'
-        result.rename({"timestamp": "Временной отрезок в секундах: (Начало - Конец)", "text": "Текст на временном отрезке"}, axis=1, inplace=True)
+        result["timestamp"] = result["timestamp"].apply(lambda x: f"{int(divmod(x[0], 60)[0])}:{round(divmod(x[0], 60)[1], 1)} - {int(divmod(x[1], 60)[0])}:{round(divmod(x[1], 60)[1], 1)}")
+        result.loc[result.shape[0], "timestamp"] = "Текст для копирования:"
+        result.loc[result.shape[0] + 1, "timestamp"] = f'=ОБЪЕДИНИТЬ(" ";ИСТИНА;B2:B{result.shape[0] + 1})'
+        result.rename({"timestamp": "Временной отрезок в минутах: (Начало - Конец)", "text": "Текст на временном отрезке"}, axis=1, inplace=True)
 
         temp_file = tempfile.NamedTemporaryFile(suffix=".csv", delete=False)
         result.to_csv(temp_file.name, index=False, encoding="utf-8-sig", sep=";")

@@ -2,12 +2,27 @@ services:
   api:
     build:
       context: ./api
+    container_name: whisper-api
     ports:
       - "8000:8000"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    healthcheck:
+      test: ["CMD", "curl", "http://localhost:8000/docs"]
+      interval: 10s
+      timeout: 10s
+      retries: 20
+      start_period: 30s
   ui:
     build:
       context: ./ui
     ports:
       - "7860:7860"
     depends_on:
-      - api
+      api:
+        condition: service_healthy
